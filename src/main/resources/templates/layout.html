@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${pageTitle} ?: 'GymTracker'">GymTracker</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navbar" sec:authorize="isAuthenticated()">
+  <div class="navbar-container">
+    <a href="/" class="navbar-brand">
+      🏋️ GymTracker
+    </a>
+
+    <ul class="navbar-menu">
+      <!-- Для USER (ученика) -->
+      <li sec:authorize="hasRole('USER')">
+        <a th:href="@{/}" th:classappend="${#strings.equals(activePage, 'home')} ? 'active' : ''">
+          🏠 Главная
+        </a>
+      </li>
+      <li sec:authorize="hasRole('USER')">
+        <a th:href="@{/workouts}" th:classappend="${#strings.equals(activePage, 'workouts')} ? 'active' : ''">
+          💪 Мои тренировки
+        </a>
+      </li>
+      <li sec:authorize="hasRole('USER')">
+        <a th:href="@{/news}" th:classappend="${#strings.equals(activePage, 'news')} ? 'active' : ''">
+          📰 Новости
+        </a>
+      </li>
+
+      <!-- Для ADMIN (тренера) -->
+      <li sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/}" th:classappend="${#strings.equals(activePage, 'home')} ? 'active' : ''">
+          🏠 Главная
+        </a>
+      </li>
+      <li sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/trainer/users}" th:classappend="${#strings.equals(activePage, 'students')} ? 'active' : ''">
+          👥 Ученики
+        </a>
+      </li>
+      <li sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/admin/exercises}" th:classappend="${#strings.equals(activePage, 'exercises')} ? 'active' : ''">
+          💪 Упражнения
+        </a>
+      </li>
+      <li sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/news}" th:classappend="${#strings.equals(activePage, 'news')} ? 'active' : ''">
+          📰 Новости
+        </a>
+      </li>
+    </ul>
+
+    <div class="navbar-user">
+      <span class="user-email" sec:authentication="name">user@example.com</span>
+      <form th:action="@{/logout}" method="post" style="margin: 0;">
+        <button type="submit" class="btn-logout">Выйти</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<main class="container fade-in">
+  <!-- Здесь будет содержимое конкретной страницы -->
+  <th:block th:replace="${content}"></th:block>
+</main>
+
+<!-- FOOTER (опционально) -->
+<footer style="text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 14px;">
+  <p>&copy; 2026 GymTracker. Система учёта тренировок.</p>
+</footer>
+
+</body>
+</html>

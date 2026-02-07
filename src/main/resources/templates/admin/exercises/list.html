@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Упражнения - GymTracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="/" class="navbar-brand">🏋️ GymTracker</a>
+
+        <ul class="navbar-menu">
+            <li><a th:href="@{/}">🏠 Главная</a></li>
+            <li><a th:href="@{/trainer/users}">👥 Ученики</a></li>
+            <li><a th:href="@{/admin/exercises}" class="active">💪 Упражнения</a></li>
+        </ul>
+
+        <div class="navbar-user">
+            <span class="user-email" sec:authentication="name">admin@example.com</span>
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="btn-logout">Выйти</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- КОНТЕНТ -->
+<main class="container fade-in">
+    <div class="page-header flex-between">
+        <div>
+            <h1 class="page-title">Упражнения</h1>
+            <p class="page-subtitle">Управление базой упражнений</p>
+        </div>
+        <a th:href="@{/admin/exercises/new}" class="btn btn-primary">+ Добавить упражнение</a>
+    </div>
+
+    <!-- Поиск -->
+    <div class="card mb-3">
+        <form method="get" th:action="@{/admin/exercises}" class="flex-gap">
+            <input type="text" name="q" class="form-input" placeholder="Поиск по названию..." th:value="${q}" style="flex: 1;">
+            <button type="submit" class="btn btn-primary">Найти</button>
+            <a th:href="@{/admin/exercises}" class="btn btn-secondary">Сброс</a>
+        </form>
+    </div>
+
+    <!-- Сообщения -->
+    <div th:if="${msg}" class="alert alert-success" th:text="${msg}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <!-- Список упражнений -->
+    <div th:if="${!#lists.isEmpty(items)}">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>№</th>
+                <th>Название</th>
+                <th>Группа мышц</th>
+                <th>Описание</th>
+                <th>Создано</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e, iterStat : ${items}">
+                <td><strong th:text="${iterStat.count}">1</strong></td>
+                <td><strong th:text="${e.name}">Жим лёжа</strong></td>
+                <td><span class="badge badge-primary" th:text="${e.muscleGroup}">Грудь</span></td>
+                <td class="text-muted" th:text="${e.description ?: '-'}">-</td>
+                <td class="text-muted" th:text="${#temporals.format(e.createdAt, 'dd.MM.yyyy')}">07.02.2026</td>
+                <td>
+                    <div class="flex-gap">
+                        <a th:href="@{/admin/exercises/{id}/edit(id=${e.id})}" class="btn btn-sm btn-primary">Редактировать</a>
+                        <form th:action="@{/admin/exercises/{id}/delete(id=${e.id})}" method="post" style="margin: 0;">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Удалить упражнение?');">Удалить</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Пустое состояние -->
+    <div th:if="${#lists.isEmpty(items)}" class="empty-state">
+        <div class="empty-state-icon">💪</div>
+        <h2 class="empty-state-title">Упражнения не найдены</h2>
+        <p class="empty-state-text" th:if="${q != null and !q.isEmpty()}">Попробуйте изменить поисковый запрос</p>
+        <p class="empty-state-text" th:unless="${q != null and !q.isEmpty()}">Добавьте первое упражнение в базу</p>
+        <a th:href="@{/admin/exercises/new}" class="btn btn-primary">+ Добавить упражнение</a>
+    </div>
+</main>
+
+</body>
+</html>

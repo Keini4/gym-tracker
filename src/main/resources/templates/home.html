@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymTracker - Главная</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navbar" sec:authorize="isAuthenticated()">
+    <div class="navbar-container">
+        <a href="/" class="navbar-brand">🏋️ GymTracker</a>
+
+        <ul class="navbar-menu">
+            <!-- Для USER (ученика) -->
+            <li sec:authorize="hasRole('USER')">
+                <a th:href="@{/}" class="active">🏠 Главная</a>
+            </li>
+            <li sec:authorize="hasRole('USER')">
+                <a th:href="@{/workouts}">💪 Мои тренировки</a>
+            </li>
+            <li sec:authorize="hasRole('USER')">
+                <a th:href="@{/statistics}">📊 Статистика</a>
+            </li>
+
+            <!-- Для ADMIN (тренера) -->
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/}" class="active">🏠 Главная</a>
+            </li>
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/trainer/users}">👥 Ученики</a>
+            </li>
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin/exercises}">💪 Упражнения</a>
+            </li>
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/statistics}">📊 Статистика</a>
+            </li>
+        </ul>
+
+        <div class="navbar-user">
+            <span class="user-email" sec:authentication="name">user@example.com</span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-logout">Выйти</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- КОНТЕНТ -->
+<main class="container fade-in">
+
+    <!-- ДЛЯ НЕАВТОРИЗОВАННЫХ -->
+    <div sec:authorize="!isAuthenticated()">
+        <div class="hero">
+            <h1 class="hero-title">🏋️ GymTracker</h1>
+            <p class="hero-subtitle">Ваша личная система учёта тренировок</p>
+            <div class="hero-buttons">
+                <a th:href="@{/login}" class="btn btn-primary">Войти</a>
+                <a th:href="@{/register}" class="btn btn-secondary">Регистрация</a>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card scale-in">
+                <div class="feature-icon">💪</div>
+                <h3 class="feature-title">Отслеживайте прогресс</h3>
+                <p class="feature-desc">Записывайте каждую тренировку, упражнение и подход</p>
+            </div>
+
+            <div class="feature-card scale-in">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Анализируйте данные</h3>
+                <p class="feature-desc">Просматривайте статистику и графики вашего прогресса</p>
+            </div>
+
+            <div class="feature-card scale-in">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3 class="feature-title">Обратная связь</h3>
+                <p class="feature-desc">Получайте комментарии от тренера к вашим тренировкам</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ДЛЯ УЧЕНИКОВ (USER) -->
+    <div sec:authorize="hasRole('USER')">
+        <div class="page-header text-center mb-4">
+            <h1 class="page-title">Добро пожаловать! 👋</h1>
+            <p class="page-subtitle">Продолжайте отслеживать свой прогресс</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card scale-in">
+                <div class="feature-icon">💪</div>
+                <h3 class="feature-title">Мои тренировки</h3>
+                <p class="feature-desc">Создавайте и отслеживайте свои тренировки</p>
+                <a th:href="@{/workouts}" class="btn btn-primary">Перейти</a>
+            </div>
+
+            <div class="feature-card scale-in">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Моя статистика</h3>
+                <p class="feature-desc">Просматривайте свой прогресс и топ упражнений</p>
+                <a th:href="@{/statistics}" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ДЛЯ ТРЕНЕРА (ADMIN) -->
+    <div sec:authorize="hasRole('ADMIN')">
+        <div class="page-header text-center mb-4">
+            <h1 class="page-title">Панель тренера 👨‍🏫</h1>
+            <p class="page-subtitle">Управляйте учениками и отслеживайте их прогресс</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card scale-in">
+                <div class="feature-icon">👥</div>
+                <h3 class="feature-title">Мои ученики</h3>
+                <p class="feature-desc">Просматривайте и комментируйте тренировки</p>
+                <a th:href="@{/trainer/users}" class="btn btn-primary">Перейти</a>
+            </div>
+
+            <div class="feature-card scale-in">
+                <div class="feature-icon">💪</div>
+                <h3 class="feature-title">База упражнений</h3>
+                <p class="feature-desc">Управляйте каталогом упражнений</p>
+                <a th:href="@{/admin/exercises}" class="btn btn-primary">Перейти</a>
+            </div>
+
+            <div class="feature-card scale-in">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Общая статистика</h3>
+                <p class="feature-desc">Статистика по всем ученикам</p>
+                <a th:href="@{/statistics}" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="text-center text-muted mt-4 mb-4">
+    <p>&copy; 2026 GymTracker. Система учёта тренировок.</p>
+</footer>
+
+</body>
+</html>

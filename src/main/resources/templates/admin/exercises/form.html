@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${mode == 'edit' ? 'Редактировать упражнение' : 'Добавить упражнение'}">Упражнение - GymTracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="/" class="navbar-brand">🏋️ GymTracker</a>
+
+        <ul class="navbar-menu">
+            <li><a th:href="@{/}">🏠 Главная</a></li>
+            <li><a th:href="@{/trainer/users}">👥 Ученики</a></li>
+            <li><a th:href="@{/admin/exercises}" class="active">💪 Упражнения</a></li>
+        </ul>
+
+        <div class="navbar-user">
+            <span class="user-email" sec:authentication="name">admin@example.com</span>
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="btn-logout">Выйти</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- КОНТЕНТ -->
+<main class="container fade-in">
+    <p class="mb-3"><a th:href="@{/admin/exercises}">← Назад к списку упражнений</a></p>
+
+    <div class="page-header">
+        <h1 class="page-title" th:text="${mode == 'edit' ? 'Редактировать упражнение' : 'Добавить упражнение'}">Упражнение</h1>
+        <p class="page-subtitle" th:text="${mode == 'edit' ? 'Измените данные упражнения' : 'Создайте новое упражнение для базы'}"></p>
+    </div>
+
+    <div class="card" style="max-width: 800px;">
+        <!-- Форма создания -->
+        <form th:if="${mode == 'create'}"
+              th:action="@{/admin/exercises}"
+              th:object="${exercise}"
+              method="post">
+
+            <div class="form-group">
+                <label class="form-label">Название упражнения</label>
+                <input type="text" th:field="*{name}" class="form-input"
+                       placeholder="Например: Жим лёжа" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Группа мышц</label>
+                <input type="text" th:field="*{muscleGroup}" class="form-input"
+                       placeholder="Например: Грудь" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Описание (опционально)</label>
+                <textarea th:field="*{description}" class="form-textarea" rows="4"
+                          placeholder="Краткое описание техники выполнения..."></textarea>
+            </div>
+
+            <div class="flex-gap">
+                <button type="submit" class="btn btn-success">Создать упражнение</button>
+                <a th:href="@{/admin/exercises}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+
+        <!-- Форма редактирования -->
+        <form th:if="${mode == 'edit'}"
+              th:action="@{/admin/exercises/{id}(id=${exercise.id})}"
+              th:object="${exercise}"
+              method="post">
+
+            <div class="form-group">
+                <label class="form-label">Название упражнения</label>
+                <input type="text" th:field="*{name}" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Группа мышц</label>
+                <input type="text" th:field="*{muscleGroup}" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Описание (опционально)</label>
+                <textarea th:field="*{description}" class="form-textarea" rows="4"></textarea>
+            </div>
+
+            <div class="flex-gap">
+                <button type="submit" class="btn btn-success">Сохранить изменения</button>
+                <a th:href="@{/admin/exercises}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

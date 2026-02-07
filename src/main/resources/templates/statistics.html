@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Статистика - GymTracker</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/" class="navbar-brand">🏋️ GymTracker</a>
+
+    <ul class="navbar-menu">
+      <li sec:authorize="hasRole('USER')"><a th:href="@{/}">🏠 Главная</a></li>
+      <li sec:authorize="hasRole('USER')"><a th:href="@{/workouts}">💪 Мои тренировки</a></li>
+      <li sec:authorize="hasRole('USER')"><a th:href="@{/statistics}" class="active">📊 Статистика</a></li>
+
+      <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/}">🏠 Главная</a></li>
+      <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/trainer/users}">👥 Ученики</a></li>
+      <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/exercises}">💪 Упражнения</a></li>
+      <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/statistics}" class="active">📊 Статистика</a></li>
+    </ul>
+
+    <div class="navbar-user">
+      <span class="user-email" sec:authentication="name">user@example.com</span>
+      <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn-logout">Выйти</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- КОНТЕНТ -->
+<main class="container fade-in">
+  <div class="page-header">
+    <h1 class="page-title">📊 Статистика</h1>
+    <p class="page-subtitle" th:text="${isTrainer ? 'Общая статистика по всем ученикам' : 'Ваша личная статистика'}"></p>
+  </div>
+
+  <!-- Общие показатели -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <div class="card text-center" th:if="${isTrainer}">
+      <div style="font-size: 48px; color: var(--primary-color); margin-bottom: 10px;">
+        <span th:text="${stats.totalStudents}">0</span>
+      </div>
+      <h3 class="card-header mb-0">👥 Всего учеников</h3>
+    </div>
+
+    <div class="card text-center">
+      <div style="font-size: 48px; color: var(--primary-color); margin-bottom: 10px;">
+        <span th:text="${stats.totalWorkouts}">0</span>
+      </div>
+      <h3 class="card-header mb-0">💪 Всего тренировок</h3>
+    </div>
+
+    <div class="card text-center">
+      <div style="font-size: 48px; color: var(--success-color); margin-bottom: 10px;">
+        <span th:text="${stats.totalSets}">0</span>
+      </div>
+      <h3 class="card-header mb-0">🎯 Всего подходов</h3>
+    </div>
+  </div>
+
+  <!-- Топ упражнений -->
+  <div class="card mb-3">
+    <h3 class="card-header">🏆 Топ-5 упражнений</h3>
+
+    <div th:if="${!#maps.isEmpty(stats.topExercises)}">
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Место</th>
+          <th>Упражнение</th>
+          <th>Количество подходов</th>
+          <th>Средний вес (кг)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="entry, iterStat : ${stats.topExercises}">
+          <td>
+            <span class="badge badge-primary" th:text="${iterStat.count}">1</span>
+          </td>
+          <td><strong th:text="${entry.key}">Жим лёжа</strong></td>
+          <td th:text="${entry.value}">50</td>
+          <td th:text="${stats.averageWeights.get(entry.key)} ?: '-'">45.5</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div th:if="${#maps.isEmpty(stats.topExercises)}" class="empty-state">
+      <p class="text-muted">Пока нет данных о выполненных упражнениях</p>
+    </div>
+  </div>
+
+  <!-- Топ учеников (только для тренера) -->
+  <div th:if="${isTrainer}" class="card mb-3">
+    <h3 class="card-header">🌟 Самые активные ученики</h3>
+
+    <div th:if="${!#maps.isEmpty(stats.topStudents)}">
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Место</th>
+          <th>Ученик</th>
+          <th>Количество тренировок</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="entry, iterStat : ${stats.topStudents}">
+          <td>
+                            <span class="badge"
+                                  th:classappend="${iterStat.index == 0 ? 'badge-warning' : 'badge-primary'}"
+                                  th:text="${iterStat.count}">1</span>
+          </td>
+          <td><strong th:text="${entry.key}">user@mail.com</strong></td>
+          <td th:text="${entry.value}">25</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Активность за последние 30 дней -->
+  <div class="card">
+    <h3 class="card-header">📈 Активность за последние 30 дней</h3>
+
+    <div th:if="${!#maps.isEmpty(stats.activityByDate)}">
+      <div style="max-height: 500px; overflow-y: auto;">
+        <table class="table">
+          <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Тренировок</th>
+            <th style="width: 50%;">График</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="entry : ${stats.activityByDate}">
+            <td>
+              <!-- Форматируем дату вручную: 2026-02-07 -> 07.02.2026 -->
+              <span th:text="${#strings.substring(entry.key, 8, 10) + '.' + #strings.substring(entry.key, 5, 7) + '.' + #strings.substring(entry.key, 0, 4)}">07.02.2026</span>
+            </td>
+            <td>
+              <span th:if="${entry.value > 0}" class="badge badge-success" th:text="${entry.value}">2</span>
+              <span th:unless="${entry.value > 0}" class="text-muted">-</span>
+            </td>
+            <td>
+              <div style="display: flex; align-items: center;">
+                <div th:if="${entry.value > 0}"
+                     th:style="'width: ' + ${entry.value * 50} + 'px; height: 20px; background: var(--primary-color); border-radius: 4px;'"></div>
+                <div th:unless="${entry.value > 0}"
+                     style="width: 4px; height: 20px; background: var(--border-color); border-radius: 2px;"></div>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div th:if="${#maps.isEmpty(stats.activityByDate)}" class="empty-state">
+      <p class="text-muted">Нет данных за последние 30 дней</p>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

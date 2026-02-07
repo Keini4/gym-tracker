@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация - GymTracker</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <style>
+    body {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .register-container {
+      background: white;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 450px;
+      width: 100%;
+      animation: scaleIn 0.4s ease-out;
+    }
+    .register-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .register-title {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .register-links {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .register-links a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .register-links a:hover {
+      text-decoration: underline;
+    }
+    .password-hint {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="register-container">
+  <div class="register-header">
+    <h1 class="register-title">🏋️ Регистрация</h1>
+    <p class="text-muted">Создайте аккаунт для отслеживания тренировок</p>
+  </div>
+
+  <!-- Сообщения -->
+  <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+  <!-- Форма регистрации -->
+  <form method="post" th:action="@{/register}" th:object="${registrationDto}">
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" th:field="*{email}" class="form-input"
+             placeholder="your@email.com" required autofocus>
+      <div class="alert alert-error" style="margin-top: 8px; padding: 8px 12px; font-size: 14px;"
+           th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Пароль</label>
+      <input type="password" th:field="*{password}" class="form-input"
+             placeholder="••••••••" required>
+      <p class="password-hint">Минимум 6 символов</p>
+      <div class="alert alert-error" style="margin-top: 8px; padding: 8px 12px; font-size: 14px;"
+           th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Подтвердите пароль</label>
+      <input type="password" th:field="*{confirmPassword}" class="form-input"
+             placeholder="••••••••" required>
+      <div class="alert alert-error" style="margin-top: 8px; padding: 8px 12px; font-size: 14px;"
+           th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Зарегистрироваться</button>
+  </form>
+
+  <div class="register-links">
+    Уже есть аккаунт? <a href="/login">Войти</a>
+  </div>
+</div>
+
+</body>
+</html>

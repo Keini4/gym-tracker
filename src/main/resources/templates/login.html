@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход - GymTracker</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <style>
+    body {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .login-container {
+      background: white;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 450px;
+      width: 100%;
+      animation: scaleIn 0.4s ease-out;
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .login-title {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .login-links {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .login-links a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .login-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-header">
+    <h1 class="login-title">🔐 Вход</h1>
+    <p class="text-muted">Войдите для доступа к тренировкам</p>
+  </div>
+
+  <!-- Сообщения -->
+  <div th:if="${param.error}" class="alert alert-error">
+    Неверный email или пароль!
+  </div>
+
+  <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+  <div th:if="${param.logout}" class="alert alert-success">
+    Вы успешно вышли из системы
+  </div>
+
+  <!-- Форма входа -->
+  <form method="post" th:action="@{/login}">
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="text" name="username" class="form-input"
+             placeholder="your@email.com" required autofocus>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Пароль</label>
+      <input type="password" name="password" class="form-input"
+             placeholder="••••••••" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Войти</button>
+  </form>
+
+  <div class="login-links">
+    Нет аккаунта? <a href="/register">Зарегистрироваться</a>
+  </div>
+</div>
+
+</body>
+</html>
