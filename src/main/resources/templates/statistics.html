@@ -142,7 +142,7 @@
           <tbody>
           <tr th:each="entry : ${stats.activityByDate}">
             <td>
-              <!-- Форматируем дату вручную: 2026-02-07 -> 07.02.2026 -->
+
               <span th:text="${#strings.substring(entry.key, 8, 10) + '.' + #strings.substring(entry.key, 5, 7) + '.' + #strings.substring(entry.key, 0, 4)}">07.02.2026</span>
             </td>
             <td>

@@ -16,14 +16,14 @@ public class TrainerController {
         this.userService = userService;
     }
 
-    // Список пользователей для тренера
+
     // GET /trainer/users?q=...
     @GetMapping("/users")
     public String users(@RequestParam(value = "q", required = false) String q,
                         HttpSession session,
                         Model model) {
 
-        // Временно без проверки авторизации
+
         model.addAttribute("q", q == null ? "" : q);
         model.addAttribute("users", userService.list(q));
         return "trainer/users";

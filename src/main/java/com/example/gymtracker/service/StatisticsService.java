@@ -35,18 +35,18 @@ public class StatisticsService {
     public StatisticsDto getUserStatistics(Long userId) {
         StatisticsDto stats = new StatisticsDto();
 
-        // Все тренировки пользователя
+
         List<Workout> workouts = workoutRepo.findByUserIdOrderByWorkoutDateDesc(userId);
         stats.setTotalWorkouts((long) workouts.size());
 
-        // Все подходы пользователя
+
         List<WorkoutSet> allSets = new ArrayList<>();
         for (Workout w : workouts) {
             allSets.addAll(workoutSetRepo.findByWorkoutIdOrderBySetNumberAsc(w.getId()));
         }
         stats.setTotalSets((long) allSets.size());
 
-        // Топ-5 упражнений
+
         Map<String, Long> exerciseCounts = allSets.stream()
                 .filter(s -> s.getExercise() != null)
                 .collect(Collectors.groupingBy(
@@ -65,7 +65,7 @@ public class StatisticsService {
                 ));
         stats.setTopExercises(topExercises);
 
-        // Средний вес по упражнениям
+
         Map<String, BigDecimal> avgWeights = allSets.stream()
                 .filter(s -> s.getExercise() != null)
                 .collect(Collectors.groupingBy(
@@ -107,26 +107,26 @@ public class StatisticsService {
     public StatisticsDto getTrainerStatistics() {
         StatisticsDto stats = new StatisticsDto();
 
-        // НОВОЕ: Получаем только USER (учеников)
+
         List<User> students = userRepo.findAll().stream()
                 .filter(u -> "USER".equals(u.getRole()))
                 .collect(Collectors.toList());
 
         stats.setTotalStudents((long) students.size());
 
-        // НОВОЕ: Получаем ID только учеников
+
         Set<Long> studentIds = students.stream()
                 .map(User::getId)
                 .collect(Collectors.toSet());
 
-        // Все тренировки ТОЛЬКО учеников
+
         List<Workout> allWorkouts = workoutRepo.findAll().stream()
                 .filter(w -> studentIds.contains(w.getUserId()))
                 .collect(Collectors.toList());
 
         stats.setTotalWorkouts((long) allWorkouts.size());
 
-        // Все подходы ТОЛЬКО учеников
+
         List<WorkoutSet> allSets = new ArrayList<>();
         for (Workout w : allWorkouts) {
             allSets.addAll(workoutSetRepo.findByWorkoutIdOrderBySetNumberAsc(w.getId()));
@@ -168,9 +168,9 @@ public class StatisticsService {
                         Collectors.counting()
                 ));
 
-        // Убираем null значения и сортируем
+
         Map<String, Long> topStudents = studentActivity.entrySet().stream()
-                .filter(e -> e.getKey() != null) // НОВОЕ: убираем null
+                .filter(e -> e.getKey() != null)
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(5)
                 .collect(Collectors.toMap(
@@ -181,7 +181,7 @@ public class StatisticsService {
                 ));
         stats.setTopStudents(topStudents);
 
-        // Активность за последние 30 дней (ТОЛЬКО ученики)
+
         LocalDate thirtyDaysAgo = LocalDate.now().minusDays(30);
 
         Map<String, Long> realActivity = allWorkouts.stream()

@@ -158,7 +158,7 @@ public class WorkoutController {
             workoutService.deleteWorkout(id, currentUser.getId());
             ra.addFlashAttribute("msg", "Тренировка удалена");
         } catch (IllegalStateException e) {
-            // Тренировка содержит подходы - показываем ошибку
+
             ra.addFlashAttribute("error", e.getMessage());
         }
 

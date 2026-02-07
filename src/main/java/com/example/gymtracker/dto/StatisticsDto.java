@@ -6,18 +6,18 @@ import java.util.Map;
 
 public class StatisticsDto {
 
-    // Общая статистика
+
     private Long totalWorkouts = 0L;
     private Long totalSets = 0L;
     private Long totalStudents = 0L;
 
-    // Топ упражнений: название -> количество подходов
+
     private Map<String, Long> topExercises = new HashMap<>();
 
-    // Средний вес по упражнениям: название -> средний вес
+
     private Map<String, BigDecimal> averageWeights = new HashMap<>();
 
-    // Активность за последние 30 дней: дата -> количество тренировок
+
     private Map<String, Long> activityByDate = new HashMap<>();
 
     // Топ учеников (для тренера): email -> количество тренировок

@@ -32,11 +32,11 @@ public class StatisticsController {
         User currentUser = getCurrentUser(userDetails);
 
         if ("ADMIN".equals(currentUser.getRole())) {
-            // Статистика тренера
+
             model.addAttribute("stats", statisticsService.getTrainerStatistics());
             model.addAttribute("isTrainer", true);
         } else {
-            // Статистика ученика
+
             model.addAttribute("stats", statisticsService.getUserStatistics(currentUser.getId()));
             model.addAttribute("isTrainer", false);
         }

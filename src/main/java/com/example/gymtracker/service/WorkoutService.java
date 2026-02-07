@@ -40,7 +40,7 @@ public class WorkoutService {
     public Workout updateHeader(Long workoutId, Long userId, LocalDate date, String note, String trainerComment) {
         Workout w = getOrThrow(workoutId);
 
-        // Проверка что тренировка принадлежит пользователю
+
         if (!w.getUserId().equals(userId)) {
             throw new IllegalArgumentException("Access denied");
         }
@@ -55,12 +55,12 @@ public class WorkoutService {
     public void deleteWorkout(Long workoutId, Long userId) {
         Workout w = getOrThrow(workoutId);
 
-        // Проверка что тренировка принадлежит пользователю
+
         if (!w.getUserId().equals(userId)) {
             throw new IllegalArgumentException("Access denied");
         }
 
-        // НОВОЕ: Проверяем что в тренировке нет подходов
+
         long setsCount = workoutSetRepo.findByWorkoutIdOrderBySetNumberAsc(workoutId).size();
 
         if (setsCount > 0) {
@@ -70,7 +70,7 @@ public class WorkoutService {
             );
         }
 
-        // Удаляем тренировку (подходов уже нет, проверили выше)
+
         repo.deleteById(workoutId);
     }
 }

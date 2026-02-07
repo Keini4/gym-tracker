@@ -15,7 +15,7 @@
         <a href="/" class="navbar-brand">🏋️ GymTracker</a>
 
         <ul class="navbar-menu">
-            <!-- Для USER (ученика) -->
+
             <li sec:authorize="hasRole('USER')">
                 <a th:href="@{/}" class="active">🏠 Главная</a>
             </li>
@@ -26,7 +26,7 @@
                 <a th:href="@{/statistics}">📊 Статистика</a>
             </li>
 
-            <!-- Для ADMIN (тренера) -->
+
             <li sec:authorize="hasRole('ADMIN')">
                 <a th:href="@{/}" class="active">🏠 Главная</a>
             </li>
@@ -50,10 +50,10 @@
     </div>
 </nav>
 
-<!-- КОНТЕНТ -->
+
 <main class="container fade-in">
 
-    <!-- ДЛЯ НЕАВТОРИЗОВАННЫХ -->
+
     <div sec:authorize="!isAuthenticated()">
         <div class="hero">
             <h1 class="hero-title">🏋️ GymTracker</h1>
@@ -109,7 +109,7 @@
         </div>
     </div>
 
-    <!-- ДЛЯ ТРЕНЕРА (ADMIN) -->
+
     <div sec:authorize="hasRole('ADMIN')">
         <div class="page-header text-center mb-4">
             <h1 class="page-title">Панель тренера 👨‍🏫</h1>

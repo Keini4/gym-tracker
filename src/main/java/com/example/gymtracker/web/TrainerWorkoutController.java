@@ -33,8 +33,7 @@ public class TrainerWorkoutController {
         this.exerciseService = exerciseService;
     }
 
-    // Список тренировок пользователя
-    // GET /trainer/users/1/workouts
+
     @GetMapping
     public String list(@PathVariable Long userId, Model model) {
         var user = userService.getOrThrow(userId);
@@ -45,8 +44,7 @@ public class TrainerWorkoutController {
         return "trainer/user_workouts";
     }
 
-    // Детали тренировки
-    // GET /trainer/users/1/workouts/5
+
     @GetMapping("/{workoutId}")
     public String details(@PathVariable Long userId,
                           @PathVariable Long workoutId,
@@ -55,12 +53,12 @@ public class TrainerWorkoutController {
         var user = userService.getOrThrow(userId);
         var workout = workoutService.getOrThrow(workoutId);
 
-        // Проверка что тренировка принадлежит пользователю
+
         if (!workout.getUserId().equals(userId)) {
             throw new IllegalArgumentException("Workout does not belong to user " + userId);
         }
 
-        // Вычисляем порядковый номер тренировки
+
         List<Workout> allUserWorkouts = workoutService.listByUser(userId);
         int workoutNumber = 0;
         for (int i = 0; i < allUserWorkouts.size(); i++) {
@@ -80,8 +78,7 @@ public class TrainerWorkoutController {
         return "trainer/workout_details";
     }
 
-    // НОВОЕ: Обновление всей тренировки (дата + заметка + комментарий)
-    // POST /trainer/users/1/workouts/5/update
+
     @PostMapping("/{workoutId}/update")
     public String updateWorkout(@PathVariable Long userId,
                                 @PathVariable Long workoutId,
@@ -96,8 +93,7 @@ public class TrainerWorkoutController {
         return "redirect:/trainer/users/" + userId + "/workouts/" + workoutId;
     }
 
-    // НОВОЕ: Добавить подход за ученика
-    // POST /trainer/users/1/workouts/5/add-set
+
     @PostMapping("/{workoutId}/add-set")
     public String addSet(@PathVariable Long userId,
                          @PathVariable Long workoutId,
@@ -114,8 +110,7 @@ public class TrainerWorkoutController {
         return "redirect:/trainer/users/" + userId + "/workouts/" + workoutId;
     }
 
-    // НОВОЕ: Удалить подход
-    // POST /trainer/users/1/workouts/5/sets/10/delete
+
     @PostMapping("/{workoutId}/sets/{setId}/delete")
     public String deleteSet(@PathVariable Long userId,
                             @PathVariable Long workoutId,

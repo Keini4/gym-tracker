@@ -20,6 +20,6 @@ public interface WorkoutSetRepository extends JpaRepository<WorkoutSet, Long> {
 
     void deleteByWorkoutId(Long workoutId);
 
-    // НОВОЕ: Проверка что упражнение используется
+
     boolean existsByExerciseId(Long exerciseId);
 }

@@ -35,7 +35,7 @@ public class ExerciseService {
     }
 
     public Exercise create(Exercise e) {
-        e.setId(null); // важно для MSSQL identity
+        e.setId(null);
         return repo.save(e);
     }
 

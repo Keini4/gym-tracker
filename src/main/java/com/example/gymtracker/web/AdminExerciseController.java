@@ -73,7 +73,7 @@ public class AdminExerciseController {
             service.delete(id);
             ra.addFlashAttribute("msg", "Упражнение удалено");
         } catch (IllegalStateException e) {
-            // Упражнение используется - показываем ошибку
+
             ra.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/admin/exercises";

@@ -9,9 +9,9 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    // Поиск по email (частичное совпадение)
+
     List<User> findByEmailContainingIgnoreCase(String emailPart, Sort sort);
 
-    // Поиск по точному email (для авторизации)
+
     Optional<User> findByEmail(String email);
 }

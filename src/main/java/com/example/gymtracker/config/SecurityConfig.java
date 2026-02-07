@@ -16,25 +16,25 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        // Публичные страницы (доступны всем)
+
                         .requestMatchers("/", "/login", "/error", "/register").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
 
-                        // Админка - только для ADMIN
+
                         .requestMatchers("/admin/**").hasRole("ADMIN")
 
-                        // Кабинет тренера - только для ADMIN (тренер)
+
                         .requestMatchers("/trainer/**").hasRole("ADMIN")
 
-                        // Тренировки - только для USER или ADMIN
+
                         .requestMatchers("/workouts/**").hasAnyRole("USER", "ADMIN")
 
-                        // Все остальные запросы требуют авторизации
+
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .loginProcessingUrl("/login")  // ВАЖНО: URL для обработки формы
+                        .loginProcessingUrl("/login")
                         .defaultSuccessUrl("/", true)
                         .failureUrl("/login?error")
                         .permitAll()
@@ -45,7 +45,7 @@ public class SecurityConfig {
                         .permitAll()
                 )
                 .exceptionHandling(ex -> ex
-                        .accessDeniedPage("/error")  // Страница для 403 Forbidden
+                        .accessDeniedPage("/error")
                 );
 
         return http.build();
